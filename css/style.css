@@ -1,0 +1,605 @@
+@charset "UTF-8";
+
+/*
+  @font-face の data URI は現状の style.css のものをそのまま残してください。
+  クレジットクリック表示の追加箇所のみが差分です。
+*/
+@font-face {
+  font-family: 'Bahnschrift';
+  src: local('Bahnschrift');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  --limitSizeNum: 100vw;
+  --spSize: 750;
+  --pcSize: 1400;
+  --spSizeInPc: 550;
+}
+
+.f-container {
+  --pc-width: 1400;
+  --sp-width: 750;
+  --pc-artboard-width: 550;
+  --sp-artboard-width: 750;
+  --formula: calc(var(--variable) * var(--ratio));
+  --formula_pc: calc(var(--variable) * 1);
+  --lpCommonLetterSpacing: 0.1em;
+}
+
+@media (min-width: 1401px) {
+  html {
+    font-size: 62.5%;
+  }
+  .f-container {
+    --ratio: calc(var(--pc-artboard-width) / var(--sp-artboard-width));
+    --variable: 1px;
+  }
+}
+@media (min-width: 768px) and (max-width: 1400px) {
+  html {
+    font-size: calc(100vw / (140));
+  }
+  .f-container {
+    --ratio: calc(var(--pc-artboard-width) / var(--sp-artboard-width));
+    --variable: calc(100vw / var(--pc-width));
+  }
+}
+@media (max-width: 767px) {
+  :root {
+    --spSizeInPc: 750;
+    --pcSize: 750;
+  }
+  html {
+    font-size: calc(100vw / (75));
+  }
+  .f-container {
+    --ratio: 1;
+    --variable: calc(100vw / var(--sp-width));
+  }
+  .f-right,
+  .f-left {
+    display: none !important;
+  }
+}
+
+body {
+  margin: 0;
+}
+
+.l-container {
+  width: 100%;
+}
+.l-footer {
+  padding-top: 0;
+}
+.l-footer .pc-footer {
+  margin-top: 0;
+}
+
+.dummy-header {
+  height: 80px;
+}
+
+.f-container {
+  background-color: #38170d;
+  opacity: 0;
+}
+.f-container.show {
+  opacity: 1;
+}
+.f-container {
+  scroll-margin-top: 80px;
+  width: 100%;
+  overflow: clip;
+  display: flex;
+  position: relative;
+}
+.f-container * {
+  box-sizing: border-box;
+  margin-block-start: 0;
+  margin-block-end: 0;
+  margin-inline-start: 0;
+  margin-inline-end: 0;
+}
+.f-container {
+  color: #000;
+  font-feature-settings: "palt";
+}
+.f-container img,
+.f-container video {
+  width: 100%;
+  height: auto;
+  vertical-align: top;
+  pointer-events: none;
+}
+.f-container svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+}
+.f-container a {
+  color: #000;
+  display: block;
+  transition: all 0.3s ease-in-out;
+  text-decoration: none;
+  cursor: pointer;
+}
+.f-container a:hover {
+  opacity: 0.7;
+}
+@media (max-width: 768px) {
+  .f-container a:hover {
+    opacity: 1;
+  }
+}
+.f-container figure {
+  display: block;
+}
+
+/* PC用左右固定エリア */
+.f-container .f-left, .f-container .f-right {
+  width: calc((100% - 750 * var(--formula)) / 2);
+  height: calc(100vh - 80px);
+  overflow: clip;
+  position: sticky;
+  top: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #38170d;
+}
+.f-container .f-left__title {
+  width: 33.74rem;
+}
+.f-container .f-right__btn {
+  width: 33.152rem;
+  margin-right: -3rem;
+}
+@media (min-width: 768px) and (max-width: 1400px) {
+  .f-container .f-right__btn {
+    margin-right: 0;
+  }
+}
+
+.f-container .f-main {
+  position: relative;
+  width: calc(750 * var(--formula));
+  overflow: clip;
+}
+.f-container .f-main-wrap {
+  width: 100%;
+  background-color: #f4f5f5;
+}
+
+/* アニメーション用クラス */
+.f-container .blurFade {
+  filter: blur(10px);
+  transform: scale(1.02);
+  opacity: 0;
+  transition: filter 1s, opacity 1s, transform 1s;
+}
+.f-container .blurFade.showed {
+  filter: blur(0);
+  transform: scale(1);
+  opacity: 1;
+}
+.f-container .fadeIn {
+  opacity: 0;
+}
+.f-container .fadeIn.showed {
+  animation: fade-in 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+.f-container .fadeUp {
+  opacity: 0;
+  transform: translateY(30px);
+}
+.f-container .fadeUp.showed {
+  animation: fade-up 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+@keyframes fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes fade-up {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.f-container .anim.showed.delay,
+.f-container .sec__box.showed .poa.delay {
+  opacity: 0;
+  animation: fade-in 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  animation-delay: 0.6s;
+}
+
+/* セクションレイアウト共通設定 */
+.f-container .hero {
+  margin-bottom: calc(20 * var(--formula));
+}
+.f-container .hero__box {
+  position: relative;
+}
+.f-container .hero__title {
+  width: 94%;
+  margin: calc(26 * var(--formula)) auto 0 calc(28 * var(--formula));
+}
+.f-container .sec .poa {
+  position: absolute;
+  z-index: 5;
+}
+.f-container .sec__area {
+  position: relative;
+}
+.f-container .sec__box {
+  position: relative;
+}
+.f-container .sec__slide {
+  position: relative;
+}
+.f-container .sec__slide .swiper {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+.f-container .sec__slide .swiper-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+}
+.f-container .sec__slide .swiper-slide {
+  position: relative;
+  width: 100%;
+  flex-shrink: 0;
+  transition-property: transform, opacity;
+  z-index: 1;
+}
+.f-container .sec__slide .swiper-slide-active {
+  z-index: 3;
+}
+
+/* Swiperのページネーション (SP版同期) */
+.f-container .sec__slide .swiper-pagination {
+  position: absolute;
+  bottom: calc(20 * var(--formula)) !important;
+  right: calc(17 * var(--formula)) !important;
+  left: auto !important;
+  width: auto !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  z-index: 10 !important;
+}
+.f-container .sec__slide .swiper-pagination .swiper-pagination-bullet {
+  width: calc(7.5 * var(--formula));
+  height: calc(7.5 * var(--formula));
+  background-color: transparent;
+  margin: 0 !important;
+  border-radius: 50%;
+  border: 1px solid #fff;
+  opacity: 1;
+}
+.f-container .sec__slide .swiper-pagination .swiper-pagination-bullet:nth-child(n+2) {
+  margin-left: calc(5.5 * var(--formula)) !important;
+}
+.f-container .sec__slide .swiper-pagination .swiper-pagination-bullet-active {
+  background-color: #fff;
+}
+
+/* クレジット フォント設定 */
+.f-container .sec__num,
+.f-container .sec__credit .item {
+  font-family: 'Bahnschrift', sans-serif;
+  font-weight: 300;
+  font-style: normal;
+}
+.f-container .sec__num {
+  font-size: calc(20 * var(--formula));
+  line-height: calc(24.96 * var(--formula));
+  letter-spacing: 0.01em;
+}
+.f-container .sec__credit {
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transition: opacity 1.2s;
+  pointer-events: none;
+}
+.f-container .sec__box.active .sec__credit {
+  opacity: 1;
+}
+.f-container .sec__box.active .sec__credit a {
+  pointer-events: auto;
+}
+.f-container .sec__credit.poa * {
+  color: #fff;
+}
+.f-container .sec__credit ul.credit {
+  display: flex;
+  flex-wrap: wrap;
+}
+.f-container .sec__credit .item {
+  display: flex;
+  font-size: calc(16 * var(--formula));
+  line-height: calc(24.96 * var(--formula));
+  letter-spacing: 0.03em;
+}
+.f-container .sec__credit .item::after {
+  content: " / ";
+  display: inline-block;
+  padding-left: calc(5 * var(--formula));
+  padding-right: calc(5 * var(--formula));
+}
+.f-container .sec__credit .item:has(+ .br-line)::after {
+  display: none;
+}
+.f-container .sec__credit .item:last-child::after {
+  display: none;
+}
+.f-container .sec__credit .br-line {
+  flex-basis: 100%;
+  height: 0;
+}
+.f-container .sec__credit.fe {
+  align-items: flex-end;
+}
+.f-container .sec__credit.fe ul.credit {
+  justify-content: flex-end;
+}
+
+/* === 各セクション固有のレイアウト・マージン (SP版同期) === */
+/* sec01 */
+.f-container .sec01 .img01 {
+  width: 60%;
+  margin: calc(250 * var(--formula)) auto 0 calc(149 * var(--formula));
+}
+.f-container .sec01 .text02 {
+  top: 4%;
+  right: 11%;
+  width: 9%;
+}
+.f-container .sec01 .text03 {
+  top: 47%;
+  left: 16.5%;
+  width: 1.6%;
+}
+/* sec02 */
+.f-container .sec02 {
+  margin: calc(251 * var(--formula)) 0 0;
+}
+.f-container .sec02 .credit01 {
+  bottom: 1.5%;
+  left: 2.5%;
+  white-space: nowrap;
+}
+/* sec03 */
+.f-container .sec03 .img03 {
+  width: 100%;
+  margin: calc(10 * var(--formula)) 0 0;
+}
+.f-container .sec03 .credit02 {
+  bottom: 2.5%;
+  left: 4.5%;
+  white-space: nowrap;
+}
+.f-container .sec03 .title01 {
+  width: 38%;
+  margin: calc(226 * var(--formula)) auto 0 calc(232 * var(--formula));
+}
+/* sec04 */
+.f-container .sec04 {
+  margin: calc(24 * var(--formula)) 0 0;
+}
+.f-container .sec04 .credit03 {
+  bottom: 48.5%;
+  left: -42.5%;
+  transform:rotate(90deg);
+  white-space: nowrap;
+}
+/* sec05 */
+.f-container .sec05 { margin-top: 10%; }
+.f-container .sec05 .box01 {
+  width: 78%;
+  margin: calc(150 * var(--formula)) auto 0;
+}
+.f-container .sec05 .box02 {
+  width: 78.5%;
+  margin: calc(12 * var(--formula)) auto 0;
+}
+.f-container .sec05 .credit04 {
+  bottom: 2.5%;
+  left: 5%;
+  white-space: nowrap;
+}
+/* sec06 */
+.f-container .sec06 {
+  margin: calc(199 * var(--formula)) 0 0;
+}
+.f-container .sec06 .credit05 {
+  bottom: 3%;
+  left: 4.5%;
+  white-space: nowrap;
+}
+/* sec07 */
+.f-container .sec07 { margin-top: 10%; }
+.f-container .sec07 .box01 {
+  width: 79%;
+  margin: calc(148 * var(--formula)) auto 0;
+}
+.f-container .sec07 .credit06 {
+  top: 49%;
+  left: -28%;
+  transform: rotate(90deg);
+  white-space: nowrap;
+}
+.f-container .sec07 .title01 {
+  width: 56%;
+  margin: calc(15 * var(--formula)) auto 0 calc(246 * var(--formula));
+}
+/* sec08 */
+.f-container .sec08 { margin-top: 10%; }
+.f-container .sec08 .box01 {
+  width: 84%;
+  margin: calc(136 * var(--formula)) auto 0 0;
+}
+.f-container .sec08 .credit07 {
+  bottom: 2%;
+  left: 4%;
+  white-space: nowrap;
+}
+.f-container .sec08 .title01 {
+  width: 1.92%;
+  margin: calc(36 * var(--formula)) auto 0 calc(23 * var(--formula));
+}
+/* sec09 */
+.f-container .sec09 .box01 {
+  width: 84%;
+  margin: calc(-203 * var(--formula)) 0 0 auto;
+}
+.f-container .sec09 .credit08 {
+  bottom: 3%;
+  left: 4%;
+  width: 60%;
+}
+.f-container .sec09 .title01 {
+  width: 2.3%;
+  margin: calc(26 * var(--formula)) calc(16 * var(--formula)) 0 auto;
+}
+/* sec10 */
+.f-container .sec10 {
+  width: 77%;
+  margin: calc(-50 * var(--formula)) auto 0 calc(85 * var(--formula));
+}
+.f-container .sec10 .credit09 {
+  bottom: 2%;
+  right: 13%;
+  white-space: nowrap;
+}
+/* sec11 */
+.f-container .sec11 .box01 {
+  margin: calc(204 * var(--formula)) 0 0;
+}
+.f-container .sec11 .credit10 {
+  bottom: 49%;
+  left: -24%;
+  transform: rotate(90deg);
+  white-space: nowrap;
+}
+.f-container .sec11 .box02 {
+  width: 79%;
+  margin: calc(100 * var(--formula)) auto 0 calc(80 * var(--formula));
+}
+.f-container .sec11 .credit11 {
+  bottom: 66%;
+  left: 57.5%;
+  transform: rotate(90deg);
+  width: calc(450 * var(--formula));
+  white-space: nowrap;
+}
+.f-container .sec11 .title01 {
+  width: 42%;
+  margin: calc(114 * var(--formula)) auto 0 calc(217 * var(--formula));
+}
+/* sec12 */
+.f-container .sec12 .box01 {
+  margin: calc(38 * var(--formula)) auto 0;
+}
+.f-container .sec12 .credit12 {
+  bottom: 1.5%;
+  left: 4%;
+  white-space: nowrap;
+}
+.f-container .sec12 .box02 {
+  width: 85%;
+  margin: calc(151 * var(--formula)) auto 0;
+}
+.f-container .sec12 .credit13 {
+  bottom: 49%;
+  right: -28%;
+  transform: rotate(90deg);
+  white-space: nowrap;
+}
+.f-container .sec12 .box03 {
+  width: 85%;
+  margin: calc(14 * var(--formula)) auto 0;
+}
+.f-container .sec12 .box04 {
+  width: 67%;
+  margin: calc(245 * var(--formula)) auto 0;
+}
+.f-container .sec12 .text09 {
+  top: 3%;
+  left: -12%;
+  width: 14%;
+}
+.f-container .sec12 .text10 {
+  top: 66%;
+  right: -4.5%;
+  width: 2.3%;
+}
+.f-container .sec12 .credit14 {
+  bottom: 4%;
+  left: 7%;
+  white-space: nowrap;
+}
+.f-container .sec12 .box05 {
+  margin: calc(198 * var(--formula)) auto 0;
+}
+.f-container .sec12 .credit15 {
+  bottom: 2%;
+  left: 4%;
+  width: calc(426 * var(--formula));
+}
+/* sec13 */
+.f-container .sec13 .box01 {
+  margin: calc(11 * var(--formula)) auto 0;
+}
+.f-container .sec13 .credit16 {
+  top: 96%;
+  left: 4%;
+  white-space: nowrap;
+}
+.f-container .sec13 .box02 {
+  width: 73%;
+  margin: calc(149 * var(--formula)) auto 0;
+}
+.f-container .sec13 .credit17 {
+  bottom: 93%;
+  right: 4%;
+  white-space: nowrap;
+}
+.f-container .sec13 .title01 {
+  width: 44%;
+  margin: calc(26 * var(--formula)) auto 0 calc(97 * var(--formula));
+}
+/* sec14 */
+.f-container .sec14 .box01 {
+  margin: calc(185 * var(--formula)) auto 0;
+}
+.f-container .sec14 .credit18 {
+    top: 2%;
+    right: 4%;
+    white-space: nowrap;
+}
+.f-container .sec14 .title01 {
+  width: 88%;
+  margin: calc(93 * var(--formula)) auto 0 calc(48 * var(--formula));
+}
+
+/* btm */
+.f-container .btm__btn {
+  width: 60%;
+  margin: calc(300 * var(--formula)) auto 0;
+}
+.f-container .btm__staff {
+  width: 53%;
+  margin: calc(80 * var(--formula)) auto 0;
+  padding-bottom: calc(80 * var(--formula));
+}

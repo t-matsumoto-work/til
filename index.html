@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- <link href="css/sp-style.css" rel="stylesheet" /> -->
+    <link href="css/style.css" rel="stylesheet" />
+
+    <!-- Swiper (CSS) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- GSAP -->
+    <script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+    <!-- ScrollTrigger Plugin -->
+    <script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js"></script>
+
+    <!-- Swiper (JS) -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-inview/1.1.2/jquery.inview.min.js"></script>
+
+    <!-- JSの読み込み（typeのタイポを修正） -->
+    <script src="js/script.js" type="text/javascript"></script>
+  </head>
+  <body>
+
+    <div style="height:80px;">ヘッダー（仮）</div>
+
+      <article class="f-container" id="feature">
+
+      <!-- PC LEFT -->
+      <div class="f-left" m:id="IF:VIEW_PC">
+        <figure class="f-left__title pc_left blurFade">
+          <img
+            src="img/pc_left.svg"
+            alt="MIESRHOE"
+            width="300"
+            height="131"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </figure>
+      </div>
+
+      <!-- MAIN -->
+      <main class="f-main">
+        <div class="f-main-wrap">
+
+          <!-- HERO -->
+          <section class="hero">
+            <div class="hero__box blurFade fv">
+              <figure class="hero__mv first-target-img anim fadeIn">
+                  <img
+                    src="img/hero.jpg"
+                    alt="メインビジュアル"
+                    width="1500"
+                    height="2160"
+                    loading="eager"
+                    fetchpriority="high"
+                  />
+              </figure>
+              <div class="hero__title anim fadeIn">
+                <img
+                  src="img/text01.svg"
+                  alt="タイトル"
+                  width="300"
+                  height="138"
+                  loading="eager"
+                  fetchpriority="high"
+                />
+              </div>
+            </div>
+          </section>
+
+          <section class="sec">
+            <!-- SEC 01 -->
+            <section class="section sec__area sec01">
+              <div class="sec__box anim fadeUp target-start box01">
+                <figure class="sec__img img01">
+                  <img src="img/img01.jpg" alt="" width="1500" height="1876" loading="eager" />
+                </figure>
+                <div class="poa anim fadeIn delay text03">
+                  <img src="img/text03.svg" alt="" />
+                </div>
+                <div class="poa anim fadeIn delay text02">
+                  <img src="img/text02.svg" alt="" />
+                </div>
+              </div>
+            </section>
+
+            <!-- SEC 02 -->
+            <section class="section sec__area sec02">
+              <div class="sec__box anim fadeUp box01">
+                <div class="sec__slide slide01">
+                  <div class="swiper anim" data-swiper-type="fade-slide">
+                    <div class="swiper-wrapper">
+                      <figure class="swiper-slide sec__img">
+                        <a href="/s/${area.urlName}/search?ke=${area.urlName}_01&link=${area.urlName}_01">
+                          <img src="img/img02-1.jpg" alt="" width="1500" height="1876" loading="lazy" />
+                        </a>
+                      </figure>
+                      <figure class="swiper-slide sec__img">
+                        <a href="/s/${area.urlName}/search?ke=${area.urlName}_01&link=${area.urlName}_01">
+                          <img src="img/img02-2.jpg" alt="" width="1500" height="1876" loading="lazy" />
+                        </a>
+                      </figure>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                  </div>
+                </div>
+                <div class="sec__credit credit01 poa fe">
+                  <m:include m:path="/PC/s/${area.urlName}/credit.inc" m:keyword="${area.urlName}_01" />
+                </div>
+              </div>
+            </section>
+
+            <!-- SEC 03 -->
+            <section class="section sec__area sec03">
+              <div class="sec__box anim fadeUp box01">
+                <figure class="sec__img img03">
+                  <a href="/s/${area.urlName}/search?ke=${area.urlName}_02&link=${area.urlName}_02">
+                    <img src="img/img03.jpg" alt="" width="1500" height="1876" loading="lazy" />
+                  </a>
+                </figure>
+                <div class="sec__credit credit02 poa">
+                  <m:include m:path="/PC/s/${area.urlName}/credit.inc" m:keyword="${area.urlName}_02" />
+                </div>
+              </div>
+              <div class="sec__title title01 anim fadeIn">
+                <img src="img/text04.svg" alt="" loading="lazy" />
+              </div>
+            </section>
+
+            <!-- SEC 04 -->
+            <section class="section sec__area sec04">
+              <div class="sec__box anim fadeIn box01">
+                <div class="sec__slide slide02">
+                  <div class="swiper anim" data-swiper-type="fade-slide">
+                    <div class="swiper-wrapper">
+                      <figure class="swiper-slide sec__img">
+                        <a href="/s/${area.urlName}/search?ke=${area.urlName}_03&link=${area.urlName}_03">
+                          <img src="img/img04-1.jpg" alt="" loading="lazy" />
+                        </a>
+                      </figure>
+                      <figure class="swiper-slide sec__img">
+                        <a href="/s/${area.urlName}/search?ke=${area.urlName}_03&link=${area.urlName}_03">
+                          <img src="img/img04-2.jpg" alt="" loading="lazy" />
+                        </a>
+                      </figure>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                  </div>
+                </div>
+                <div class="sec__credit credit03 poa">
+                  <m:include m:path="/PC/s/${area.urlName}/credit.inc" m:keyword="${area.urlName}_03" />
+                </div>
+              </div>
+            </section>
+
+            <!-- SEC 05 -->
+            <section class="section sec__area sec05">
+              <div class="sec__box anim fadeIn box01">
+                <figure class="sec__img img05">
+                  <a href="/s/${area.urlName}/search?ke=${area.urlName}_03&link=${area.urlName}_04">
+                    <img src="img/img05.jpg" alt="" loading="lazy" />
+                  </a>
+                </figure>
+              </div>
+              <div class="sec__box anim fadeIn box02">
+                <figure class="sec__img img06">
+                  <a href="/brand/miesrohe/item/MIR0126F0103?link=${area.urlName}_05">
+                    <img src="img/img06.jpg" alt="" loading="lazy" />
+                  </a>
+                </figure>
+                <div class="sec__credit credit04 poa fe">
+                  <m:include m:path="/PC/s/${area.urlName}/credit.inc" m:keyword="${area.urlName}_04" />
+                </div>
+              </div>
+            </section>
+
+            <!-- SEC 06 -->
+            <section class="section sec__area sec06">
+              <div class="sec__box anim fadeUp box01">
+                <figure class="sec__img img07">
+                  <a href="/s/${area.urlName}/search?ke=${area.urlName}_04&link=${area.urlName}_06">
+                    <img src="img/img07.jpg" alt="" loading="lazy" />
+                  </a>
+                </figure>
+                <div class="sec__credit credit05 poa">
+                  <m:include m:path="/PC/s/${area.urlName}/credit.inc" m:keyword="${area.urlName}_05" />
+                </div>
+              </div>
+            </section>
+
+            <!-- SEC 07 -->
+            <section class="section sec__area sec07">
+              <div class="sec__box anim fadeUp box01">
+                <figure class="sec__img img08">
+                  <a href="/s/${area.urlName}/search?ke=${area.urlName}_04&link=${area.urlName}_07">
+                    <img src="img/img08.jpg" alt="" loading="lazy" />
+                  </a>
+                </figure>
+                <div class="sec__credit credit06 poa">
+                  <m:include m:path="/PC/s/${area.urlName}/credit.inc" m:keyword="${area.urlName}_06" />
+                </div>
+              </div>
+              <div class="sec__title title01 anim fadeUp">
+                <img src="img/text05.svg" alt="" loading="lazy" />
+              </div>
+            </section>
+
+            <!-- SEC 08 -->
+            <section class="section sec__area sec08">
+              <div class="sec__box anim fadeUp box01">
+                <figure class="sec__img img09">
+                  <a href="/s/${area.urlName}/search?ke=${area.urlName}_05&link=${area.urlName}_08">
+                    <img src="img/img09.jpg" alt="" loading="lazy" />
+                  </a>
+                </figure>
+                <div class="sec__credit credit07 poa">
+                  <m:include m:path="/PC/s/${area.urlName}/credit.inc" m:keyword="${area.urlName}_07" />
+                </div>
+              </div>
+              <div class="sec__title title01 anim fadeIn">
+                <img src="img/text06.svg" alt="" loading="lazy" />
+              </div>
+            </section>
+
+            <!-- SEC 09 -->
+            <section class="section sec__area sec09">
+              <div class="sec__box anim fadeUp box01">
+                <figure class="sec__img img10">
+                  <a href="/s/${area.urlName}/search?ke=${area.urlName}_05&link=${area.urlName}_09">
+                    <img src="img/img10.jpg" alt="" loading="lazy" />
+                  </a>
+                </figure>
+                <div class="sec__credit credit08 poa">
+                  <m:include m:path="/PC/s/${area.urlName}/credit.inc" m:keyword="${area.urlName}_08" />
+                </div>
+              </div>
+              <div class="sec__title title01 anim fadeIn">
+                <img src="img/text07.svg" alt="" loading="lazy" />
+              </div>
+            </section>
+
+            <!-- SEC 10 -->
+            <section class="section sec__area sec10">
+              <div class="sec__box anim fadeIn box01">
+                <div class="sec__slide slide03">
+                  <div class="swiper anim" data-swiper-type="fade-slide">
+                    <div class="swiper-wrapper">
+                      <figure class="swiper-slide sec__img">
+                        <a href="/s/${area.urlName}/search?ke=${area.urlName}_06&link=${area.urlName}_10">
+                          <img src="img/img11-1.jpg" alt="" loading="lazy" />
+                        </a>
+                      </figure>
+                      <figure class="swiper-slide sec__img">
+                        <a href="/s/${area.urlName}/search?ke=${area.urlName}_06&link=${area.urlName}_10">
+                          <img src="img/img11-2.jpg" alt="" loading="lazy" />
+                        </a>
+                      </figure>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                  </div>
+                </div>
+                <div class="sec__credit credit09 poa fe">
+                  <m:include m:path="/PC/s/${area.urlName}/credit.inc" m:keyword="${area.urlName}_09" />
+                </div>
+              </div>
+            </section>
+
+            <!-- SEC 11 -->
+            <section class="section sec__area sec11">
+              <div class="sec__box anim fadeUp box01">
+                <figure class="sec__img img12">
+                  <a href="/s/${area.urlName}/search?ke=${area.urlName}_07&link=${area.urlName}_11">
+                    <img src="img/img12.jpg" alt="" loading="lazy" />
+                  </a>
+                </figure>
+                <div class="sec__credit credit10 poa">
+                  <m:include m:path="/PC/s/${area.urlName}/credit.inc" m:keyword="${area.urlName}_10" />
+                </div>
+              </div>
+              <div class="sec__box anim fadeUp box02">
+                <figure class="sec__img img13">
+                  <a href="/s/${area.urlName}/search?ke=${area.urlName}_07&link=${area.urlName}_12">
+                    <img src="img/img13.jpg" alt="" loading="lazy" />
+                  </a>
+                </figure>
+                <div class="sec__credit credit11 poa">
+                  <m:include m:path="/PC/s/${area.urlName}/credit.inc" m:keyword="${area.urlName}_11" />
+                </div>
+              </div>
+              <div class="sec__title title01 anim fadeIn">
+                <img src="img/text08.svg" alt="" loading="lazy" />
+              </div>
+            </section>
+
+            <!-- SEC 12 -->
+            <section class="section sec__area sec12">
+              <div class="sec__box anim fadeIn box01">
+                <figure class="sec__img img14">
+                  <a href="/s/${area.urlName}/search?ke=${area.urlName}_02&link=${area.urlName}_13">
+                    <img src="img/img14.jpg" alt="" loading="lazy" />
+                  </a>
+                </figure>
+                <div class="sec__credit credit12 poa">
+                  <m:include m:path="/PC/s/${area.urlName}/credit.inc" m:keyword="${area.urlName}_12" />
+                </div>
+              </div>
+
+              <div class="sec__box anim fadeUp box02">
+                <figure class="sec__img img15">
+                  <a href="/s/${area.urlName}/search?ke=${area.urlName}_08&link=${area.urlName}_14">
+                    <img src="img/img15.jpg" alt="" loading="lazy" />
+                  </a>
+                </figure>
+                <div class="sec__credit credit13 poa fe">
+                  <m:include m:path="/PC/s/${area.urlName}/credit.inc" m:keyword="${area.urlName}_13" />
+                </div>
+              </div>
+
+              <div class="sec__box anim fadeUp box03">
+                <figure class="sec__img img16">
+                  <a href="/s/${area.urlName}/search?ke=${area.urlName}_08&link=${area.urlName}_15">
+                    <img src="img/img16.jpg" alt="" loading="lazy" />
+                  </a>
+                </figure>
+              </div>
+
+              <div class="sec__box anim fadeUp box04">
+                <figure class="sec__img img17">
+                  <a href="/brand/miesrohe/item/MIR0126F0094?link=${area.urlName}_16">
+                    <img src="img/img17.jpg" alt="" loading="lazy" />
+                  </a>
+                </figure>
+                <div class="poa anim fadeIn delay text09">
+                  <img src="img/text09.svg" alt="" />
+                </div>
+                <div class="poa anim fadeIn delay text10">
+                  <img src="img/text10.svg" alt="" />
+                </div>
+                <div class="sec__credit credit14 poa fe">
+                  <m:include m:path="/PC/s/${area.urlName}/credit.inc" m:keyword="${area.urlName}_14" />
+                </div>
+              </div>
+
+              <div class="sec__box anim fadeUp box05">
+                <figure class="sec__img img18">
+                  <a href="/s/${area.urlName}/search?ke=${area.urlName}_09&link=${area.urlName}_17">
+                    <img src="img/img18.jpg" alt="" loading="lazy" />
+                  </a>
+                </figure>
+                <div class="sec__credit credit15 poa">
+                  <m:include m:path="/PC/s/${area.urlName}/credit.inc" m:keyword="${area.urlName}_15" />
+                </div>
+              </div>
+            </section>
+
+            <!-- SEC 13 -->
+            <section class="section sec__area sec13">
+              <div class="sec__box anim fadeUp box01">
+                <figure class="sec__img img19">
+                  <a href="/s/${area.urlName}/search?ke=${area.urlName}_09&link=${area.urlName}_18">
+                    <img src="img/img19.jpg" alt="" loading="lazy" />
+                  </a>
+                </figure>
+                <div class="sec__credit credit16 poa fe">
+                  <m:include m:path="/PC/s/${area.urlName}/credit.inc" m:keyword="${area.urlName}_16" />
+                </div>
+              </div>
+
+              <div class="sec__box anim fadeUp box02">
+                <figure class="sec__img img20">
+                  <a href="/brand/miesrohe/item/MIR0126F0095?link=${area.urlName}_19">
+                    <img src="img/img20.jpg" alt="" loading="lazy" />
+                  </a>
+                </figure>
+                <div class="sec__credit credit17 poa">
+                  <m:include m:path="/PC/s/${area.urlName}/credit.inc" m:keyword="${area.urlName}_17" />
+                </div>
+              </div>
+              <div class="sec__title title01 anim fadeIn">
+                <img src="img/text11.svg" alt="" loading="lazy" />
+              </div>
+            </section>
+
+            <!-- SEC 14 -->
+            <section class="section sec__area sec14">
+              <div class="sec__box anim fadeIn target-end box01">
+                <figure class="sec__img img21">
+                  <a href="/s/${area.urlName}/search?ke=${area.urlName}_10&link=${area.urlName}_20">
+                    <img src="img/img21.jpg" alt="" loading="lazy" />
+                  </a>
+                </figure>
+                <div class="sec__credit credit18 poa fe">
+                  <m:include m:path="/PC/s/${area.urlName}/credit.inc" m:keyword="${area.urlName}_18" />
+                </div>
+              </div>
+              <div class="sec__title title01 anim fadeIn">
+                <img src="img/text12.svg" alt="" loading="lazy" />
+              </div>
+            </section>
+
+          </section>
+          <!-- .sec -->
+
+          <!-- BTM -->
+          <section class="btm">
+            <div class="btm__box anim fadeIn delay">
+              <figure class="btm__btn">
+                <a href="/s/${area.urlName}/search?link=${area.urlName}_A">
+                  <img
+                    src="img/check_all_items.svg"
+                    alt="CHECK ALL ITEMS"
+                    loading="lazy"
+                  />
+                </a>
+              </figure>
+              <figure class="btm__staff">
+                <img
+                  src="img/staff.svg"
+                  alt="STAFF"
+                  loading="lazy"
+                />
+              </figure>
+            </div>
+          </section>
+
+        </div>
+        <!-- .f-main-wrap -->
+      </main>
+      <!-- MAIN -->
+
+      <!-- PC RIGHT -->
+      <div class="f-right" m:id="IF:VIEW_PC">
+        <figure class="f-right__btn pc_right blurFade">
+          <a href="/s/${area.urlName}/search?link=${area.urlName}_B">
+            <img
+              src="img/pc_right.svg"
+              alt="CHECK ALL ITEMS"
+              width="300"
+              height="98"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </a>
+        </figure>
+      </div>
+
+    </article>
+  </body>
+</html>
